@@ -40,4 +40,937 @@
       background-color: #09090B;
       color: #F4F4F5;
     }
-  </
+  </style>
+</head>
+<body class="bg-[#F9FAFB] text-zinc-900 dark:bg-[#09090B] dark:text-zinc-100 transition-colors duration-150">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#09090B]/90 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 rounded-md bg-zinc-900 dark:bg-white flex items-center justify-center">
+          <svg class="w-4 h-4 text-white dark:text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-sm tracking-tight">PayGuard</span>
+          <span class="text-zinc-300 dark:text-zinc-700">/</span>
+          <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">HDFC •• 4821</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="btnScrollSms" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white bg-zinc-100/80 dark:bg-zinc-900 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 rounded-md border border-zinc-200/70 dark:border-zinc-800 transition cursor-pointer">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          SMS Webhook
+        </button>
+
+        <button type="button" id="btnOpenAdd" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white dark:text-zinc-900 bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white rounded-md transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          New Entry
+        </button>
+
+        <div class="h-4 w-[1px] bg-zinc-200 dark:bg-zinc-800 mx-1"></div>
+
+        <!-- Alerts Counter -->
+        <button type="button" id="btnScrollFirewall" class="relative p-1.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-900 transition cursor-pointer" title="Pre-Debit Alerts">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+          </svg>
+          <span id="alertBadge" class="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white dark:ring-[#09090B]"></span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button type="button" id="btnToggleTheme" class="p-1.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-900 transition cursor-pointer" title="Toggle Theme">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- SECTION A: Liquidity & Safe-to-Spend Summary -->
+    <section class="bg-white dark:bg-[#111113] border border-zinc-200/90 dark:border-zinc-800 rounded-xl overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200/80 dark:divide-zinc-800">
+        
+        <!-- Safe to Spend Hero -->
+        <div class="lg:col-span-5 p-6 flex flex-col justify-between bg-zinc-50/40 dark:bg-zinc-900/20">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Safe-to-Spend Liquidity</span>
+              <span id="liquidityStatus" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Healthy
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <h1 id="safeToSpendDisplay" class="text-3xl sm:text-4xl font-semibold tracking-tight tabular text-zinc-950 dark:text-white">₹29,503</h1>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-zinc-200/70 dark:border-zinc-800/80">
+            <p class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              Formula: <span class="text-zinc-700 dark:text-zinc-300">Bank</span> − (<span class="text-zinc-700 dark:text-zinc-300">AutoPays</span> + <span class="text-zinc-700 dark:text-zinc-300">Reserve</span>)
+            </p>
+          </div>
+        </div>
+
+        <!-- Breakdown Metrics -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200/80 dark:divide-zinc-800">
+          
+          <!-- Bank Balance -->
+          <div class="p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Bank Balance</span>
+                <button type="button" data-edit="bankBalance" class="edit-field-btn text-[11px] font-medium text-zinc-400 hover:text-zinc-900 dark:hover:text-white underline underline-offset-2 cursor-pointer">Edit</button>
+              </div>
+              <div class="mt-2">
+                <p id="bankBalanceDisplay" class="text-xl font-semibold tabular tracking-tight">₹45,000</p>
+              </div>
+            </div>
+            <p class="mt-4 text-[11px] text-zinc-400">HDFC Savings ••4821</p>
+          </div>
+
+          <!-- Active Mandates Locked -->
+          <div class="p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Locked AutoPays</span>
+                <span id="activeMandateCount" class="text-[11px] font-mono text-zinc-500">4 active</span>
+              </div>
+              <p id="upcomingAutopayDisplay" class="mt-2 text-xl font-semibold tabular tracking-tight text-zinc-900 dark:text-zinc-100">₹3,497</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between text-[11px]">
+              <span class="text-zinc-400">Fixed Reserve:</span>
+              <button type="button" data-edit="fixedReserve" class="edit-field-btn font-mono text-zinc-600 dark:text-zinc-300 hover:underline cursor-pointer">
+                <span id="fixedReserveDisplay">₹12,000</span> ✎
+              </button>
+            </div>
+          </div>
+
+          <!-- Monthly Variable Spend -->
+          <div class="p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Variable Spend</span>
+                <button type="button" data-edit="monthlyBudget" class="edit-field-btn text-[11px] font-medium text-zinc-400 hover:text-zinc-900 dark:hover:text-white underline underline-offset-2 cursor-pointer">Cap</button>
+              </div>
+              <p id="variableSpendDisplay" class="mt-2 text-xl font-semibold tabular tracking-tight">₹4,820</p>
+            </div>
+            <div class="mt-4">
+              <div class="flex justify-between text-[11px] text-zinc-500 mb-1.5 tabular">
+                <span id="budgetPercentText">48% used</span>
+                <span id="monthlyBudgetDisplay">of ₹10,000</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+                <div id="budgetProgressBar" class="h-full bg-zinc-900 dark:bg-zinc-200 rounded-full transition-all duration-300" style="width: 48%"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: 24-Hr Pre-Debit Firewall Banner -->
+    <section id="firewallSection" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">24-Hour Pre-Debit Firewall</h2>
+          <span id="firewallCountPill" class="px-1.5 py-0.5 text-[11px] font-mono font-medium bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 rounded">2 pending</span>
+        </div>
+        <span class="text-[11px] text-zinc-400 hidden sm:inline">RBI e-Mandate Pre-Debit Notification Intercept</span>
+      </div>
+
+      <div id="firewallList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- SECTION C: Mandate Registry & SMS Parser -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left: Unified AutoPay Registry -->
+      <div class="lg:col-span-7 bg-white dark:bg-[#111113] border border-zinc-200/90 dark:border-zinc-800 rounded-xl flex flex-col">
+        <div class="px-5 py-4 border-b border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-semibold text-zinc-900 dark:text-white">Active UPI & Card Mandates</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Toggle pause to immediately release locked liquidity</p>
+          </div>
+          <span class="text-[11px] font-mono text-zinc-400">NPCI AutoPay</span>
+        </div>
+
+        <div id="mandateList" class="divide-y divide-zinc-100 dark:divide-zinc-800/80"></div>
+      </div>
+
+      <!-- Right: Bank SMS Ingestion Engine -->
+      <div id="smsSection" class="lg:col-span-5 bg-white dark:bg-[#111113] border border-zinc-200/90 dark:border-zinc-800 rounded-xl p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-sm font-semibold text-zinc-900 dark:text-white">Bank SMS Ingestion</h3>
+            <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">Regex v2.4</span>
+          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4">Simulate incoming Indian bank alerts to auto-route debits or mandates.</p>
+
+          <!-- Sample Chips -->
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <button type="button" data-sample="0" class="sms-sample-btn text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium transition cursor-pointer">
+              1. UPI Debit (Swiggy)
+            </button>
+            <button type="button" data-sample="1" class="sms-sample-btn text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium transition cursor-pointer">
+              2. 24h Pre-Debit (Hotstar)
+            </button>
+            <button type="button" data-sample="2" class="sms-sample-btn text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium transition cursor-pointer">
+              3. Trial Mandate (ChatGPT)
+            </button>
+          </div>
+
+          <textarea id="smsInput" rows="3" placeholder="Paste raw bank SMS string here..." class="w-full text-xs font-mono p-3 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 text-zinc-800 dark:text-zinc-200 resize-none"></textarea>
+
+          <button type="button" id="btnParseSms" class="mt-3 w-full py-2 px-4 bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 text-xs font-medium rounded-lg transition cursor-pointer">
+            Parse & Ingest SMS
+          </button>
+        </div>
+
+        <!-- Parsed Telemetry Output -->
+        <div id="smsResultBox" class="mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-800 hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">✓ Extracted Payload</span>
+            <span id="smsRouteBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"></span>
+          </div>
+          <pre id="smsJsonOutput" class="text-[11px] font-mono p-2.5 rounded-md bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/70 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 overflow-x-auto"></pre>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION D: Analytics & Filterable Ledger -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Category Breakdown (Zero-dependency SVG Donut) -->
+      <div class="lg:col-span-4 bg-white dark:bg-[#111113] border border-zinc-200/90 dark:border-zinc-800 rounded-xl p-5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-zinc-900 dark:text-white">Spend Distribution</h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Current billing cycle by category</p>
+        </div>
+        <div id="svgChartContainer" class="relative h-52 my-4 flex items-center justify-center"></div>
+        <div id="chartLegend" class="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3 text-xs"></div>
+      </div>
+
+      <!-- Recent Transactions Ledger -->
+      <div class="lg:col-span-8 bg-white dark:bg-[#111113] border border-zinc-200/90 dark:border-zinc-800 rounded-xl flex flex-col">
+        <div class="p-5 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-zinc-900 dark:text-white">Transaction Ledger</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Verified debits & recurring settlements</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input type="text" id="searchInput" placeholder="Search merchant..." class="text-xs px-3 py-1.5 rounded-md bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-zinc-400 w-36 sm:w-44" />
+            <select id="categoryFilter" class="text-xs px-2.5 py-1.5 rounded-md bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none">
+              <option value="All">All Categories</option>
+              <option value="Food & Dining">Food & Dining</option>
+              <option value="Subscriptions & OTT">Subscriptions & OTT</option>
+              <option value="Travel & Fuel">Travel & Fuel</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills & Utilities">Bills & Utilities</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-zinc-200/70 dark:border-zinc-800 text-[11px] font-medium text-zinc-400 uppercase tracking-wider">
+                <th class="py-3 px-5">Merchant</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4 hidden sm:table-cell">Method</th>
+                <th class="py-3 px-4">Date</th>
+                <th class="py-3 px-5 text-right">Amount</th>
+                <th class="py-3 px-3"></th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody" class="divide-y divide-zinc-100 dark:divide-zinc-800/70 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 mt-6 border-t border-zinc-200/70 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+    <div class="flex items-center gap-2">
+      <span>PayGuard Engine</span>
+      <span>•</span>
+      <span>Local-first storage (Zero external telemetry)</span>
+    </div>
+    <button type="button" id="btnResetDemo" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-white underline underline-offset-4 transition cursor-pointer">
+      Reset Demo State
+    </button>
+  </footer>
+
+  <!-- MODAL 1: UPI Revocation Guide -->
+  <div id="revokeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <h3 class="text-sm font-semibold">Mandate Paused — Action Required in UPI App</h3>
+        </div>
+        <button type="button" data-close-modal="revokeModal" class="close-modal-btn text-zinc-400 hover:text-zinc-700 dark:hover:text-white text-sm cursor-pointer">✕</button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        <p>
+          <strong id="revokeMerchantName" class="text-zinc-900 dark:text-white"></strong> (<span id="revokeAmount" class="font-mono"></span>) has been paused in PayGuard and the funds have been released back to your <strong>Safe-to-Spend</strong> balance.
+        </p>
+        <div class="p-3 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 space-y-1.5">
+          <p class="font-medium text-zinc-900 dark:text-white">To revoke at the bank level (<span id="revokePlatform">GPay</span>):</p>
+          <ol class="list-decimal list-inside space-y-1 text-zinc-500 dark:text-zinc-400">
+            <li>Open <strong class="text-zinc-700 dark:text-zinc-200" id="revokeAppStep">Google Pay</strong> and tap your Profile icon.</li>
+            <li>Navigate to <strong class="text-zinc-700 dark:text-zinc-200">Autopay</strong> → <strong class="text-zinc-700 dark:text-zinc-200">Live Mandates</strong>.</li>
+            <li>Select the merchant and tap <strong class="text-rose-600 dark:text-rose-400">Cancel / Revoke Autopay</strong> with your UPI PIN.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button type="button" data-close-modal="revokeModal" class="close-modal-btn px-4 py-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium rounded-lg cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Add Expense or Mandate -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
+        <h3 class="text-sm font-semibold">Record Transaction or Mandate</h3>
+        <button type="button" data-close-modal="addModal" class="close-modal-btn text-zinc-400 hover:text-zinc-700 dark:hover:text-white text-sm cursor-pointer">✕</button>
+      </div>
+
+      <form id="addEntryForm" class="mt-4 space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-lg">
+          <button type="button" id="tabExpense" class="py-1.5 rounded-md font-medium bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white cursor-pointer">One-Time Expense</button>
+          <button type="button" id="tabMandate" class="py-1.5 rounded-md font-medium text-zinc-500 dark:text-zinc-400 cursor-pointer">AutoPay Mandate</button>
+        </div>
+
+        <div>
+          <label class="block text-zinc-500 mb-1">Merchant Name</label>
+          <input type="text" id="entryMerchant" required placeholder="e.g., Zepto, Spotify, Cult.fit" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-500 mb-1">Amount (₹)</label>
+            <input type="number" id="entryAmount" required min="1" placeholder="499" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none font-mono" />
+          </div>
+          <div>
+            <label class="block text-zinc-500 mb-1">Category</label>
+            <select id="entryCategory" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none">
+              <option value="Food & Dining">Food & Dining</option>
+              <option value="Subscriptions & OTT">Subscriptions & OTT</option>
+              <option value="Travel & Fuel">Travel & Fuel</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills & Utilities">Bills & Utilities</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-500 mb-1">Payment Rail</label>
+            <select id="entryMethod" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none">
+              <option value="GPay UPI">GPay UPI</option>
+              <option value="PhonePe UPI">PhonePe UPI</option>
+              <option value="Paytm UPI">Paytm UPI</option>
+              <option value="HDFC Credit Card">HDFC Credit Card</option>
+            </select>
+          </div>
+          <div id="trialCheckboxWrap" class="hidden flex items-end pb-2">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="entryIsTrial" class="rounded border-zinc-300" />
+              <span class="text-zinc-600 dark:text-zinc-300">Free Trial (24h Alert)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-2">
+          <button type="button" data-close-modal="addModal" class="close-modal-btn px-3.5 py-2 text-zinc-500 hover:text-zinc-800 dark:hover:text-white cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-medium rounded-lg cursor-pointer">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Inline Value Editor Modal (Replaces blocked prompt()) -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl max-w-sm w-full p-5 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
+        <h3 id="editModalTitle" class="text-sm font-semibold">Edit Amount</h3>
+        <button type="button" data-close-modal="editModal" class="close-modal-btn text-zinc-400 hover:text-zinc-700 dark:hover:text-white text-sm cursor-pointer">✕</button>
+      </div>
+      <form id="editFieldForm" class="mt-4 space-y-3 text-xs">
+        <div>
+          <label id="editModalLabel" class="block text-zinc-500 mb-1">Value (₹)</label>
+          <input type="number" id="editModalInput" required min="0" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none font-mono text-sm" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close-modal="editModal" class="close-modal-btn px-3.5 py-2 text-zinc-500 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-medium rounded-lg cursor-pointer">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'payguard_authentic_v2';
+
+      const DEFAULT_DATA = {
+        bankBalance: 45000,
+        fixedReserve: 12000,
+        monthlyBudget: 10000,
+        mandates: [
+          {
+            id: 'm1',
+            merchant: 'Adobe Creative Cloud',
+            vpa: 'adobe.india@icici',
+            amount: 1675,
+            platform: 'GPay UPI',
+            cycle: 'Monthly',
+            nextDate: 'Tomorrow, 10:00 AM',
+            status: 'ACTIVE',
+            isTrial: true,
+            urgentNote: 'Free trial ends in 18 hrs',
+            approved: false
+          },
+          {
+            id: 'm2',
+            merchant: 'Netflix India',
+            vpa: 'netflix.bd@hdfcbank',
+            amount: 499,
+            platform: 'PhonePe UPI',
+            cycle: 'Monthly',
+            nextDate: 'Tomorrow',
+            status: 'ACTIVE',
+            isTrial: false,
+            urgentNote: 'Scheduled auto-debit in 22 hrs',
+            approved: false
+          },
+          {
+            id: 'm3',
+            merchant: 'Apple iCloud+ (200GB)',
+            vpa: 'apple.services@axisbank',
+            amount: 219,
+            platform: 'HDFC Credit Card',
+            cycle: 'Monthly',
+            nextDate: '14 Dec 2026',
+            status: 'ACTIVE',
+            isTrial: false,
+            urgentNote: null,
+            approved: true
+          },
+          {
+            id: 'm4',
+            merchant: 'Cult.fit Elite Pass',
+            vpa: 'curefit@okicici',
+            amount: 1104,
+            platform: 'Paytm UPI',
+            cycle: 'Monthly',
+            nextDate: '19 Dec 2026',
+            status: 'ACTIVE',
+            isTrial: false,
+            urgentNote: null,
+            approved: true
+          }
+        ],
+        expenses: [
+          { id: 'e1', merchant: 'Swiggy Instamart', category: 'Food & Dining', method: 'GPay UPI', date: '02 Dec 2026', amount: 640 },
+          { id: 'e2', merchant: 'Shell Fuel Station', category: 'Travel & Fuel', method: 'HDFC Credit Card', date: '01 Dec 2026', amount: 1850 },
+          { id: 'e3', merchant: 'BESCOM Electricity', category: 'Bills & Utilities', method: 'PhonePe UPI', date: '29 Nov 2026', amount: 1420 },
+          { id: 'e4', merchant: 'Blue Tokai Coffee', category: 'Food & Dining', method: 'GPay UPI', date: '28 Nov 2026', amount: 420 },
+          { id: 'e5', merchant: 'Amazon Retail', category: 'Shopping', method: 'HDFC Credit Card', date: '26 Nov 2026', amount: 490 }
+        ]
+      };
+
+      const SAMPLE_SMS = [
+        "Rs. 340.00 debited from A/c XX4821 on 02-12-26 to VPA swiggy@axisbank (UPI Ref 632910).",
+        "Alert: Your UPI AutoPay mandate for Hotstar Super of Rs. 899.00 is scheduled for debit in 24 hrs via HDFC Bank.",
+        "Mandate created for Rs. 2.00 at OpenAI ChatGPT Plus. Auto-debit of Rs. 1,999.00 starts after 7-day free trial."
+      ];
+
+      let state = loadState();
+      let currentEntryType = 'expense';
+      let currentEditField = null;
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        renderAll();
+      }
+
+      function formatINR(num) {
+        return '₹' + Number(num).toLocaleString('en-IN');
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        }
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      }
+
+      function renderOverview() {
+        const activeMandates = state.mandates.filter(m => m.status === 'ACTIVE');
+        const lockedAutopay = activeMandates.reduce((sum, m) => sum + m.amount, 0);
+        const safeToSpend = state.bankBalance - (lockedAutopay + state.fixedReserve);
+        const totalVariableSpend = state.expenses.reduce((sum, e) => sum + e.amount, 0);
+
+        document.getElementById('safeToSpendDisplay').textContent = formatINR(safeToSpend);
+        document.getElementById('bankBalanceDisplay').textContent = formatINR(state.bankBalance);
+        document.getElementById('upcomingAutopayDisplay').textContent = formatINR(lockedAutopay);
+        document.getElementById('activeMandateCount').textContent = `${activeMandates.length} active`;
+        document.getElementById('fixedReserveDisplay').textContent = formatINR(state.fixedReserve);
+        document.getElementById('variableSpendDisplay').textContent = formatINR(totalVariableSpend);
+        document.getElementById('monthlyBudgetDisplay').textContent = `of ${formatINR(state.monthlyBudget)}`;
+
+        const statusBadge = document.getElementById('liquidityStatus');
+        if (safeToSpend < 3000) {
+          statusBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/60';
+          statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Low Buffer';
+        } else {
+          statusBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60';
+          statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Healthy';
+        }
+
+        const pct = Math.min(100, Math.round((totalVariableSpend / Math.max(1, state.monthlyBudget)) * 100));
+        document.getElementById('budgetPercentText').textContent = `${pct}% used`;
+        const bar = document.getElementById('budgetProgressBar');
+        bar.style.width = `${pct}%`;
+        bar.className = pct > 90
+          ? 'h-full bg-rose-500 rounded-full transition-all duration-300'
+          : pct > 75
+            ? 'h-full bg-amber-500 rounded-full transition-all duration-300'
+            : 'h-full bg-zinc-900 dark:bg-zinc-200 rounded-full transition-all duration-300';
+      }
+
+      function renderFirewall() {
+        const urgentAlerts = state.mandates.filter(m => m.status === 'ACTIVE' && !m.approved && (m.urgentNote || m.isTrial));
+        const section = document.getElementById('firewallSection');
+        const list = document.getElementById('firewallList');
+        const badge = document.getElementById('alertBadge');
+        const pill = document.getElementById('firewallCountPill');
+
+        if (urgentAlerts.length === 0) {
+          section.classList.add('hidden');
+          badge.classList.add('hidden');
+          return;
+        }
+
+        section.classList.remove('hidden');
+        badge.classList.remove('hidden');
+        pill.textContent = `${urgentAlerts.length} pending`;
+
+        list.innerHTML = urgentAlerts.map(m => `
+          <div class="bg-white dark:bg-[#111113] border border-amber-300/80 dark:border-amber-800/70 rounded-xl p-4 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold text-zinc-900 dark:text-white">${m.merchant}</span>
+                  ${m.isTrial ? '<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Trial Expiring</span>' : ''}
+                </div>
+                <p class="text-[11px] text-amber-700 dark:text-amber-400 mt-1 font-medium">${m.urgentNote || 'Upcoming Auto-Debit'}</p>
+                <p class="text-[11px] font-mono text-zinc-400 mt-0.5">${m.platform} • ${m.vpa}</p>
+              </div>
+              <span class="text-sm font-semibold font-mono tabular text-zinc-900 dark:text-white">${formatINR(m.amount)}</span>
+            </div>
+
+            <div class="flex items-center gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
+              <button type="button" data-approve="${m.id}" class="approve-btn flex-1 py-1.5 px-3 text-xs font-medium rounded-md bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 transition cursor-pointer">
+                Approve Cycle
+              </button>
+              <button type="button" data-pause="${m.id}" class="pause-btn flex-1 py-1.5 px-3 text-xs font-medium rounded-md bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 transition cursor-pointer">
+                Pause & Release
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderMandates() {
+        const list = document.getElementById('mandateList');
+        list.innerHTML = state.mandates.map(m => {
+          const isActive = m.status === 'ACTIVE';
+          return `
+            <div class="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/30 transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-medium truncate ${isActive ? 'text-zinc-900 dark:text-zinc-100' : 'text-zinc-400 line-through'}">${m.merchant}</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">${m.platform}</span>
+                  ${m.isTrial && isActive ? '<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Trial</span>' : ''}
+                </div>
+                <div class="flex items-center gap-2 mt-1 text-[11px] text-zinc-400 font-mono">
+                  <span>Next: ${m.nextDate}</span>
+                  <span>•</span>
+                  <span>${m.cycle}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 shrink-0">
+                <span class="text-xs font-semibold font-mono tabular ${isActive ? 'text-zinc-900 dark:text-zinc-100' : 'text-zinc-400'}">${formatINR(m.amount)}</span>
+                
+                <button type="button" data-toggle-mandate="${m.id}" class="toggle-mandate-btn relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${isActive ? 'bg-emerald-500' : 'bg-zinc-200 dark:bg-zinc-700'}" title="${isActive ? 'Pause Mandate' : 'Resume Mandate'}">
+                  <span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ease-in-out ${isActive ? 'translate-x-4' : 'translate-x-0'}"></span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderExpenses() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const cat = document.getElementById('categoryFilter').value;
+        const tbody = document.getElementById('expenseTableBody');
+
+        const filtered = state.expenses.filter(e => {
+          const matchesSearch = e.merchant.toLowerCase().includes(search);
+          const matchesCat = cat === 'All' || e.category === cat;
+          return matchesSearch && matchesCat;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-zinc-400">No matching transactions found.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(e => `
+          <tr class="hover:bg-zinc-50/70 dark:hover:bg-zinc-900/30 transition group">
+            <td class="py-3 px-5 font-medium text-zinc-900 dark:text-zinc-100">${e.merchant}</td>
+            <td class="py-3 px-4">
+              <span class="text-[11px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">${e.category}</span>
+            </td>
+            <td class="py-3 px-4 text-zinc-500 font-mono text-[11px] hidden sm:table-cell">${e.method}</td>
+            <td class="py-3 px-4 text-zinc-400 font-mono text-[11px]">${e.date}</td>
+            <td class="py-3 px-5 text-right font-mono font-medium tabular text-zinc-900 dark:text-zinc-100">${formatINR(e.amount)}</td>
+            <td class="py-3 px-3 text-right">
+              <button type="button" data-delete-expense="${e.id}" class="delete-expense-btn text-zinc-400 hover:text-rose-500 transition text-xs cursor-pointer px-1" title="Delete">✕</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Zero-Dependency Crisp SVG Donut Chart
+      function renderChart() {
+        const categories = ['Food & Dining', 'Subscriptions & OTT', 'Travel & Fuel', 'Shopping', 'Bills & Utilities'];
+        const isDark = document.documentElement.classList.contains('dark');
+        const activeColors = isDark
+          ? ['#F4F4F5', '#10B981', '#818CF8', '#FBBF24', '#64748B']
+          : ['#18181B', '#10B981', '#6366F1', '#F59E0B', '#94A3B8'];
+
+        const totals = categories.map(cat => {
+          const expSum = state.expenses.filter(e => e.category === cat).reduce((s, e) => s + e.amount, 0);
+          const mandateSum = cat === 'Subscriptions & OTT'
+            ? state.mandates.filter(m => m.status === 'ACTIVE').reduce((s, m) => s + m.amount, 0)
+            : 0;
+          return expSum + mandateSum;
+        });
+
+        const grandTotal = totals.reduce((a, b) => a + b, 0);
+        const radius = 64;
+        const circumference = 2 * Math.PI * radius;
+        let cumulativePercent = 0;
+
+        const segments = totals.map((val, idx) => {
+          if (grandTotal === 0 || val === 0) return '';
+          const pct = val / grandTotal;
+          const dashArray = `${pct * circumference} ${circumference}`;
+          const dashOffset = -cumulativePercent * circumference;
+          cumulativePercent += pct;
+          return `<circle cx="90" cy="90" r="${radius}" fill="transparent" stroke="${activeColors[idx]}" stroke-width="18" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" transform="rotate(-90 90 90)" />`;
+        }).join('');
+
+        document.getElementById('svgChartContainer').innerHTML = `
+          <svg width="180" height="180" viewBox="0 0 180 180">
+            <circle cx="90" cy="90" r="${radius}" fill="transparent" stroke="${isDark ? '#27272A' : '#F4F4F5'}" stroke-width="18" />
+            ${segments}
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span class="text-[10px] uppercase tracking-wider text-zinc-400">Outflow</span>
+            <span class="text-sm font-semibold font-mono tabular">${formatINR(grandTotal)}</span>
+          </div>
+        `;
+
+        document.getElementById('chartLegend').innerHTML = categories.map((cat, idx) => `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full" style="background-color: ${activeColors[idx]}"></span>
+              <span class="text-zinc-600 dark:text-zinc-400">${cat}</span>
+            </div>
+            <span class="font-mono font-medium tabular text-zinc-900 dark:text-zinc-200">${formatINR(totals[idx])}</span>
+          </div>
+        `).join('');
+      }
+
+      function openRevokeModal(mandate) {
+        document.getElementById('revokeMerchantName').textContent = mandate.merchant;
+        document.getElementById('revokeAmount').textContent = formatINR(mandate.amount);
+        document.getElementById('revokePlatform').textContent = mandate.platform;
+        document.getElementById('revokeAppStep').textContent = mandate.platform.replace(' UPI', '');
+        openModal('revokeModal');
+      }
+
+      function parseAndIngestSms() {
+        const raw = document.getElementById('smsInput').value.trim();
+        if (!raw) return;
+
+        const lower = raw.toLowerCase();
+        const amountMatches = [...raw.matchAll(/(?:rs\.?|inr)\s*([\d,]+(?:\.\d{1,2})?)/gi)];
+        const amounts = amountMatches.map(m => parseFloat(m[1].replace(/,/g, '')));
+        const finalAmount = amounts.length > 1 ? amounts[amounts.length - 1] : (amounts[0] || 500);
+
+        let eventType = 'UPI_DEBIT';
+        let isTrial = false;
+        let urgentNote = null;
+
+        if (lower.includes('free trial') || lower.includes('mandate created')) {
+          eventType = 'TRIAL_MANDATE';
+          isTrial = true;
+          urgentNote = 'Free trial mandate detected via SMS';
+        } else if (lower.includes('scheduled for debit') || lower.includes('24 hrs') || lower.includes('autopay mandate')) {
+          eventType = 'PRE_DEBIT_ALERT';
+          urgentNote = '24-hr pre-debit SMS intercept';
+        }
+
+        let merchant = 'UPI Merchant';
+        const vpaMatch = raw.match(/VPA\s+([a-zA-Z0-9._-]+@[a-zA-Z]+)/i);
+        const forMatch = raw.match(/(?:for|at)\s+([A-Za-z0-9\s.+]+?)(?:\s+of\s+Rs|\.|,|\s+Auto-debit)/i);
+
+        if (forMatch && forMatch[1]) {
+          merchant = forMatch[1].trim();
+        } else if (vpaMatch && vpaMatch[1]) {
+          const handle = vpaMatch[1].split('@')[0];
+          merchant = handle.charAt(0).toUpperCase() + handle.slice(1);
+        }
+
+        const category = lower.includes('swiggy') || lower.includes('zomato')
+          ? 'Food & Dining'
+          : (eventType !== 'UPI_DEBIT' ? 'Subscriptions & OTT' : 'Shopping');
+
+        const parsedPayload = {
+          event: eventType,
+          merchant,
+          amount_inr: finalAmount,
+          category,
+          rail: 'HDFC UPI'
+        };
+
+        document.getElementById('smsResultBox').classList.remove('hidden');
+        document.getElementById('smsJsonOutput').textContent = JSON.stringify(parsedPayload, null, 2);
+
+        if (eventType === 'UPI_DEBIT') {
+          document.getElementById('smsRouteBadge').textContent = 'Routed → Expense Ledger';
+          state.expenses.unshift({
+            id: 'e' + Date.now(),
+            merchant,
+            category,
+            method: 'GPay UPI',
+            date: '02 Dec 2026',
+            amount: finalAmount
+          });
+          state.bankBalance = Math.max(0, state.bankBalance - finalAmount);
+        } else {
+          document.getElementById('smsRouteBadge').textContent = 'Routed → Firewall & Mandates';
+          state.mandates.unshift({
+            id: 'm' + Date.now(),
+            merchant,
+            vpa: vpaMatch ? vpaMatch[1] : `${merchant.toLowerCase().replace(/\s+/g, '')}@okhdfc`,
+            amount: finalAmount,
+            platform: 'GPay UPI',
+            cycle: 'Monthly',
+            nextDate: isTrial ? 'In 7 Days' : 'Tomorrow',
+            status: 'ACTIVE',
+            isTrial,
+            urgentNote,
+            approved: false
+          });
+        }
+
+        document.getElementById('smsInput').value = '';
+        saveState();
+      }
+
+      // Event Delegation for all dynamic & static controls
+      document.body.addEventListener('click', (e) => {
+        const target = e.target.closest('button');
+        if (!target) return;
+
+        if (target.id === 'btnScrollSms') {
+          document.getElementById('smsSection').scrollIntoView({ behavior: 'smooth' });
+        } else if (target.id === 'btnScrollFirewall') {
+          document.getElementById('firewallSection').scrollIntoView({ behavior: 'smooth' });
+        } else if (target.id === 'btnOpenAdd') {
+          openModal('addModal');
+        } else if (target.id === 'btnToggleTheme') {
+          document.documentElement.classList.toggle('dark');
+          renderChart();
+        } else if (target.id === 'btnParseSms') {
+          parseAndIngestSms();
+        } else if (target.id === 'btnResetDemo') {
+          localStorage.removeItem(STORAGE_KEY);
+          state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+          document.getElementById('smsResultBox').classList.add('hidden');
+          renderAll();
+        } else if (target.classList.contains('close-modal-btn')) {
+          closeModal(target.dataset.closeModal);
+        } else if (target.classList.contains('sms-sample-btn')) {
+          document.getElementById('smsInput').value = SAMPLE_SMS[Number(target.dataset.sample)];
+        } else if (target.classList.contains('edit-field-btn')) {
+          currentEditField = target.dataset.edit;
+          const titles = {
+            bankBalance: ['Edit Bank Balance', 'Total Bank Balance (₹)'],
+            fixedReserve: ['Edit Fixed Bills Reserve', 'Fixed Monthly Reserve (₹)'],
+            monthlyBudget: ['Edit Variable Spend Cap', 'Monthly Spend Cap (₹)']
+          };
+          document.getElementById('editModalTitle').textContent = titles[currentEditField][0];
+          document.getElementById('editModalLabel').textContent = titles[currentEditField][1];
+          document.getElementById('editModalInput').value = state[currentEditField];
+          openModal('editModal');
+        } else if (target.classList.contains('approve-btn')) {
+          const m = state.mandates.find(x => x.id === target.dataset.approve);
+          if (m) {
+            m.approved = true;
+            m.urgentNote = null;
+            saveState();
+          }
+        } else if (target.classList.contains('pause-btn')) {
+          const m = state.mandates.find(x => x.id === target.dataset.pause);
+          if (m) {
+            m.status = 'PAUSED';
+            m.approved = true;
+            saveState();
+            openRevokeModal(m);
+          }
+        } else if (target.classList.contains('toggle-mandate-btn')) {
+          const m = state.mandates.find(x => x.id === target.dataset.toggleMandate);
+          if (m) {
+            if (m.status === 'ACTIVE') {
+              m.status = 'PAUSED';
+              saveState();
+              openRevokeModal(m);
+            } else {
+              m.status = 'ACTIVE';
+              saveState();
+            }
+          }
+        } else if (target.classList.contains('delete-expense-btn')) {
+          state.expenses = state.expenses.filter(x => x.id !== target.dataset.deleteExpense);
+          saveState();
+        } else if (target.id === 'tabExpense') {
+          currentEntryType = 'expense';
+          document.getElementById('tabExpense').className = 'py-1.5 rounded-md font-medium bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white cursor-pointer';
+          document.getElementById('tabMandate').className = 'py-1.5 rounded-md font-medium text-zinc-500 dark:text-zinc-400 cursor-pointer';
+          document.getElementById('trialCheckboxWrap').classList.add('hidden');
+        } else if (target.id === 'tabMandate') {
+          currentEntryType = 'mandate';
+          document.getElementById('tabMandate').className = 'py-1.5 rounded-md font-medium bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white cursor-pointer';
+          document.getElementById('tabExpense').className = 'py-1.5 rounded-md font-medium text-zinc-500 dark:text-zinc-400 cursor-pointer';
+          document.getElementById('trialCheckboxWrap').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('editFieldForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = Number(document.getElementById('editModalInput').value);
+        if (currentEditField && !isNaN(val) && val >= 0) {
+          state[currentEditField] = val;
+          closeModal('editModal');
+          saveState();
+        }
+      });
+
+      document.getElementById('addEntryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const merchant = document.getElementById('entryMerchant').value.trim();
+        const amount = Number(document.getElementById('entryAmount').value);
+        const category = document.getElementById('entryCategory').value;
+        const method = document.getElementById('entryMethod').value;
+        const isTrial = document.getElementById('entryIsTrial').checked;
+
+        if (currentEntryType === 'expense') {
+          state.expenses.unshift({
+            id: 'e' + Date.now(),
+            merchant,
+            category,
+            method,
+            date: '02 Dec 2026',
+            amount
+          });
+        } else {
+          state.mandates.unshift({
+            id: 'm' + Date.now(),
+            merchant,
+            vpa: `${merchant.toLowerCase().replace(/\s+/g, '')}@okaxis`,
+            amount,
+            platform: method,
+            cycle: 'Monthly',
+            nextDate: isTrial ? 'Tomorrow (Trial End)' : '02 Jan 2027',
+            status: 'ACTIVE',
+            isTrial,
+            urgentNote: isTrial ? 'Free trial ending within 24 hrs' : null,
+            approved: !isTrial
+          });
+        }
+
+        e.target.reset();
+        closeModal('addModal');
+        saveState();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', renderExpenses);
+      document.getElementById('categoryFilter').addEventListener('change', renderExpenses);
+
+      function renderAll() {
+        renderOverview();
+        renderFirewall();
+        renderMandates();
+        renderExpenses();
+        renderChart();
+      }
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
